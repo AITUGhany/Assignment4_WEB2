@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Иконки для кнопки темы -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="theme-switcher">
+        <button id="themeToggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+            <span>Dark Mode</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Analytics Platform</h1>
+            <p>Time-series data visualization with MongoDB and Node.js</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="fieldSelect"><i class="fas fa-filter"></i> Select Field:</label>
+                <select id="fieldSelect">
+                    <option value="field1"><i class="fas fa-thermometer-half"></i> Temperature/Sales</option>
+                    <option value="field2"><i class="fas fa-tint"></i> Humidity/Satisfaction</option>
+                    <option value="field3"><i class="fas fa-cloud"></i> CO2/Traffic</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="startDate"><i class="fas fa-calendar-alt"></i> Start Date:</label>
+                <input type="date" id="startDate" value="2024-01-01">
+            </div>
+
+            <div class="control-group">
+                <label for="endDate"><i class="fas fa-calendar-alt"></i> End Date:</label>
+                <input type="date" id="endDate" value="2024-12-31">
+            </div>
+
+            <div class="control-group">
+                <button onclick="loadData()" class="btn-primary">
+                    <i class="fas fa-download"></i> Load Data
+                </button>
+                <button onclick="loadMetrics()" class="btn-secondary">
+                    <i class="fas fa-calculator"></i> Calculate Metrics
+                </button>
+                <button onclick="importSampleData()" class="btn-success">
+                    <i class="fas fa-database"></i> Import Sample Data
+                </button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="chart-container">
+                <h2><i class="fas fa-chart-line"></i> Time Series Chart</h2>
+                <canvas id="chartCanvas"></canvas>
+            </div>
+
+            <div class="metrics-container">
+                <h2><i class="fas fa-chart-bar"></i> Statistical Metrics</h2>
+                <div id="metricsDisplay">
+                    <p><i class="fas fa-info-circle"></i> Select a field and click "Calculate Metrics"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <h2><i class="fas fa-table"></i> Raw Data Preview</h2>
+            <div id="dataPreview">
+                <p><i class="fas fa-database"></i> Data will appear here...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Analytics Platform v1.0 | MongoDB + Node.js + Chart.js</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
